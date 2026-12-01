@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storage Example</title>
+</head>
+<body>
+
+    <h2>LocalStorage</h2>
+
+    Name:
+    <input type="text" id="name">
+
+    <button onclick="save()">Save</button>
+
+    <h3 id="result"></h3>
+
+
+    <hr>
+
+    <h2>SessionStorage</h2>
+
+    <h3 id="count">0</h3>
+
+    <button onclick="add()">Click</button>
+
+
+    <hr>
+
+    <h2>Cookies</h2>
+
+    <button onclick="theme()">Change Theme</button>
+
+
+    <script>
+
+        // LocalStorage
+
+        document.getElementById("result").innerHTML =
+            localStorage.getItem("name") || "";
+
+        function save() {
+
+            let n = document.getElementById("name").value;
+
+            localStorage.setItem("name", n);
+
+            document.getElementById("result").innerHTML = n;
+
+        }
+
+
+        // SessionStorage
+
+        let c = sessionStorage.getItem("count") || 0;
+
+        document.getElementById("count").innerHTML = c;
+
+        function add() {
+
+            c++;
+
+            sessionStorage.setItem("count", c);
+
+            document.getElementById("count").innerHTML = c;
+
+        }
+
+
+        // Cookies
+
+        let t = document.cookie;
+
+        if (t.includes("dark")) {
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+        }
+
+        function theme() {
+
+            if (document.body.style.backgroundColor == "black") {
+
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+
+                document.cookie = "theme=light; max-age=86400; path=/";
+
+            } else {
+
+                document.body.style.backgroundColor = "black";
+                document.body.style.color = "white";
+
+                document.cookie = "theme=dark; max-age=86400; path=/";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
